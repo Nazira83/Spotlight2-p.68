@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Spotlight 2 (стр. 68) — 10 Игр: Uu, ee, ea</title>
+<style>
+  :root {
+    --primary: #FF5E7E;
+    --secondary: #4FACFE;
+    --accent: #FFD166;
+    --success: #06D6A0;
+    --purple: #845EC2;
+    --bg: #FFF9F0;
+    --card: #FFFFFF;
+    --text: #2B2D42;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    background: linear-gradient(135deg, #FFDEE9 0%, #B5FFFC 100%);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+  header {
+    background: linear-gradient(90deg, #FF5E7E, #FF9671, #FFC75F);
+    color: white;
+    padding: 12px 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-top {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-title {
+    font-size: 1.15rem;
+    font-weight: 900;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+  }
+  .stats-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge {
+    background: rgba(255,255,255,0.25);
+    padding: 5px 10px;
+    border-radius: 16px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    border: 1.5px solid rgba(255,255,255,0.5);
+  }
+  .btn-top {
+    background: #FFFFFF;
+    color: var(--text);
+    border: none;
+    padding: 6px 10px;
+    border-radius: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 0.8rem;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+  }
+  .btn-top.active { background: #06D6A0; color: white; }
+  .container {
+    max-width: 950px;
+    margin: 16px auto;
+    padding: 0 12px;
+  }
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .tab-btn {
+    background: white;
+    border: 2px solid #E0E0E0;
+    padding: 8px 12px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 0.85rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #4FACFE, #00F2FE);
+    color: white;
+    border-color: #0099FF;
+  }
+  .tab-btn.cheat-tab.active {
+    background: linear-gradient(135deg, #845EC2, #D65DB1);
+    border-color: #6A3FA0;
+  }
+  .tab-btn.cert-tab.active {
+    background: linear-gradient(135deg, #F7971E, #FFD200);
+    color: #2B2D42;
+    border-color: #E08E0B;
+  }
+  .panel {
+    display: none;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    border: 3px solid #FFF;
+  }
+  .panel.active { display: block; }
+  h2 {
+    font-size: 1.35rem;
+    color: var(--purple);
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    color: #666;
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .rule-card {
+    border-radius: 16px;
+    padding: 14px;
+    border: 2px solid rgba(0,0,0,0.08);
+  }
+  .rule-ju { background: #E3F2FD; border-color: #90CAF9; }
+  .rule-u { background: #FFF3E0; border-color: #FFCC80; }
+  .rule-ee { background: #E8F5E9; border-color: #A5D6A7; }
+  .sound-tag {
+    display: inline-block;
+    background: white;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 900;
+    color: #D81B60;
+    margin: 6px 0;
+  }
+  .word-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .word-chip {
+    background: white;
+    border: 1.5px solid #DDD;
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .story-box {
+    background: #F3E5F5;
+    border: 2px dashed #CE93D8;
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 12px;
+    line-height: 1.8;
+  }
+  .question-box {
+    background: #F8FAFC;
+    border: 2px solid #E2E8F0;
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .big-word {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--text);
+    margin: 10px 0;
+  }
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .opt-btn {
+    background: white;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    color: var(--text);
+  }
+  .opt-btn.correct { background: #06D6A0 !important; color: white !important; border-color: #059669 !important; }
+  .opt-btn.wrong { background: #EF476F !important; color: white !important; border-color: #D90429 !important; }
+  .btn-action {
+    background: linear-gradient(135deg, #FF5E7E, #FF9671);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin: 4px;
+  }
+  .btn-blue { background: linear-gradient(135deg, #4FACFE, #00F2FE); }
+  .btn-green { background: linear-gradient(135deg, #06D6A0, #1B9AAA); }
+  .slots-area {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    min-height: 50px;
+    background: #EDF2F7;
+    padding: 10px;
+    border-radius: 14px;
+    margin: 12px 0;
+    border: 2px dashed #A0AEC0;
+  }
+  .tile {
+    background: #FFD166;
+    border: 2px solid #F4A261;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 1.15rem;
+    font-weight: 900;
+    cursor: pointer;
+  }
+  .tile.used { opacity: 0.3; pointer-events: none; }
+  .pairs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+    gap: 10px;
+  }
+  .pair-card {
+    background: #FFF;
+    border: 2px solid #CBD5E1;
+    border-radius: 14px;
+    padding: 14px 8px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .pair-card.selected { border-color: #4FACFE; background: #E0F2FE; }
+  .pair-card.matched { border-color: #06D6A0; background: #D1FAE5; color: #065F46; pointer-events: none; }
+  .cert-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-bottom: 16px;
+    background: #F8FAFC;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .cert-controls input, .cert-controls select {
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 2px solid #CBD5E1;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .certificate-frame {
+    border: 10px double #F59E0B;
+    border-radius: 20px;
+    padding: 25px 18px;
+    text-align: center;
+    background: radial-gradient(circle, #FFFBEB 0%, #FEF3C7 100%);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .cert-locked { filter: blur(4px); pointer-events: none; user-select: none; }
+  .lock-overlay {
+    background: rgba(43, 45, 66, 0.9);
+    color: white;
+    padding: 18px;
+    border-radius: 16px;
+    text-align: center;
+    margin-bottom: 16px;
+  }
+  .feedback-msg {
+    font-size: 1.05rem;
+    font-weight: 900;
+    margin-top: 10px;
+    min-height: 26px;
+  }
+  @media print {
+    header, .nav-tabs, .cert-controls, .no-print { display: none !important; }
+    body { background: white; }
+    .panel { box-shadow: none; border: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo-title">🌟 Spotlight 2 • Стр. 68: Uu, ee, ea</div>
+    <div class="stats-bar">
+      <div class="badge">⭐ <span id="starCount">0</span> / <span id="targetStarsDisplay">300</span></div>
+      <div class="badge">⏱ <span id="timerDisplay">Выкл</span></div>
+      <button class="btn-top" id="btnTimerToggle" onclick="toggleTimer()">⏱ Таймер</button>
+      <button class="btn-top" id="btnMusicToggle" onclick="toggleMusic()">🎵 Музыка</button>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <div class="nav-tabs" id="navTabs">
+    <button class="tab-btn cheat-tab active" onclick="openTab('cheat', this)">📖 Шпаргалка</button>
+    <button class="tab-btn" onclick="openTab('g1', this)">1️⃣ Звуки</button>
+    <button class="tab-btn" onclick="openTab('g2', this)">2️⃣ Аудио</button>
+    <button class="tab-btn" onclick="openTab('g3', this)">3️⃣ Перевод</button>
+    <button class="tab-btn" onclick="openTab('g4', this)">4️⃣ Буквы</button>
+    <button class="tab-btn" onclick="openTab('g5', this)">5️⃣ Слово</button>
+    <button class="tab-btn" onclick="openTab('g6', this)">6️⃣ Лишнее</button>
+    <button class="tab-btn" onclick="openTab('g7', this)">7️⃣ Фразы</button>
+    <button class="tab-btn" onclick="openTab('g8', this)">8️⃣ Пит</button>
+    <button class="tab-btn" onclick="openTab('g9', this)">9️⃣ Пары</button>
+    <button class="tab-btn" onclick="openTab('g10', this)">🔟 Блиц</button>
+    <button class="tab-btn cert-tab" onclick="openTab('cert', this)">🏆 Сертификат</button>
+  </div>
+
+  <!-- ШПАРГАЛКА -->
+  <div class="panel active" id="cheat">
+    <h2>📖 Шпаргалка по странице 68 (нажимай на слова!)</h2>
+    <p class="subtitle">Правила чтения буквы <b>Uu</b> и сочетаний <b>ee</b>, <b>ea</b> + текст про мальчика Пита.</p>
+    <div class="rules-grid">
+      <div class="rule-card rule-ju">
+        <h3>1. Буква Uu (открытый слог)</h3>
+        <div class="sound-tag">Звук [juː] — как «ю»</div>
+        <p>Читается как в алфавите, если за согласной стоит гласная (часто немая <b>e</b>).</p>
+        <div class="word-chips" id="chips-ju"></div>
+      </div>
+      <div class="rule-card rule-u">
+        <h3>2. Буква Uu (закрытый слог)</h3>
+        <div class="sound-tag">Звук [ʌ] — краткий «а»</div>
+        <p>Если слог закрыт одной или несколькими согласными буквами.</p>
+        <div class="word-chips" id="chips-u"></div>
+      </div>
+      <div class="rule-card rule-ee">
+        <h3>3. Сочетания ee и ea</h3>
+        <div class="sound-tag">Звук [iː] — долгий «и»</div>
+        <p>Две гласные рядом <b>ee</b> или <b>ea</b> дают долгий звук [iː].</p>
+        <div class="word-chips" id="chips-ee"></div>
+      </div>
+    </div>
+
+    <div class="story-box">
+      <h3>🐶 Фразы и рассказ со стр. 68 <button class="btn-action btn-blue" onclick="readFullStory()">🔊 Прослушать рассказ</button></h3>
+      <p><span class="word-chip" onclick="speak('I like to play on the computer.')">🔊 I like to play on the computer.</span> — Мне нравится играть на компьютере.</p>
+      <p><span class="word-chip" onclick="speak('Run home, funny puppy.')">🔊 Run home, funny puppy.</span> — Беги домой, забавный щенок.</p>
+      <p><span class="word-chip" onclick="speak('My name is Pete. I am nine. I have got a dog. My dog is funny. He likes bones and sweets.')">🔊 My name is Pete. I am nine. I have got a dog. My dog is funny. He likes bones and sweets.</span><br>
+      <i>(Меня зовут Пит. Мне девять лет. У меня есть собака. Моя собака забавная. Он любит косточки и конфеты.)</i></p>
+    </div>
+  </div>
+
+  <!-- ИГРА 1 -->
+  <div class="panel" id="g1">
+    <h2>1️⃣ Определи звук слова (+10 ⭐)</h2>
+    <p class="subtitle">Какой гласный звук слышится в этом слове?</p>
+    <div class="question-box">
+      <button class="btn-action btn-blue" onclick="speak(g1Current.en)">🔊 Послушать слово</button>
+      <div class="big-word" id="g1Word">pupil</div>
+      <div class="options-grid">
+        <button class="opt-btn" onclick="checkG1('/juː/', this)">[juː] (как music)</button>
+        <button class="opt-btn" onclick="checkG1('/ʌ/', this)">[ʌ] (как sun)</button>
+        <button class="opt-btn" onclick="checkG1('/iː/', this)">[iː] (как bee)</button>
+      </div>
+      <div class="feedback-msg" id="g1Msg"></div>
+    </div>
+  </div>
+
+  <!-- ИГРА 2 -->
+  <div class="panel" id="g2">
+    <h2>2️⃣ Аудио-охота (+10 ⭐)</h2>
+    <p class="subtitle">Нажми на кнопку, послушай слово и выбери его!</p>
+    <div class="question-box">
+      <button class="btn-action btn-blue" onclick="speak(g2Current.en)">🔊 Произнести слово</button>
+      <div class="options-grid" id="g2Options"></div>
+      <div class="feedback-msg" id="g2Msg"></div>
+    </div>
+  </div>
+
+  <!-- ИГРА 3 -->
+  <div class="panel" id="g3">
+    <h2>3️⃣ Переводчик со стр. 68 (+10 ⭐)</h2>
+    <p class="subtitle">Выбери правильный перевод английского слова.</p>
+    <div class="question-box">
+      <button class="btn-action btn-blue" onclick="speak(g3Current.en)">🔊 Озвучить</button>
+      <div class="big-word" id="g3Word">sweets</div>
+      <div class="options-grid" id="g3Options"></div>
+      <div class="feedback-msg" id="g3Msg"></div>
+    </div>
+  </div>
+
+  <!-- ИГРА 4 -->
+  <div class="panel" id="g4">
+    <h2>4️⃣ Вставь пропущенные буквы (+10 ⭐)</h2>
+    <p class="subtitle">Выбери <b>u</b>, <b>ee</b> или <b>ea</b>.</p>
+    <div class="question-box">
+      <div id="g4Hint" style="font-weight:800; color:#666;">Перевод</div>
+      <div class="big-word" id="g4Masked">gr _ _ n</div>
+      <div class="options-grid">
+        <button class="opt-btn" onclick="checkG4('u', this)">u</button>
+        <button class="opt-btn" onclick="checkG4('ee', this)">ee</button>
+        <button class="opt-btn" onclick="checkG4('ea', this)">ea</button>
+      </div>
+      <div class="feedback-msg" id="g4Msg"></div>
+    </div>
+  </div>
+
+  <!-- ИГРА 5 -->
+  <div class="panel" id="g5">
+    <h2>5️⃣ Конструктор слов (+15 ⭐)</h2>
+    <p class="subtitle">Собери английское слово по буквам!</p>
+    <div class="question-box">
+      <div id="g5Ru" style="font-size:1.2rem; font-weight:900;">Перевод</div>
+      <button class="btn-action btn-blue" onclick="speak(g5Current.en)">🔊 Подсказка</button>
+      <div class="slots-area" id="g5AnswerSlots"></div>
+      <div class="slots-area" style="background:#FFF; border-style:solid;" id="g5LetterPool"></div>
+      <button class="btn-action" onclick="initG5()">🔄 Сбросить слово</button>
+      <div class="feedback-msg" id="g5Msg"></div>
+    </div>
+  </div>
+
+  <!-- ИГРА 6 -->
+  <div class="panel" id="g6">
+    <h2>6️⃣ Четвёртый лишний (+10 ⭐)</h2>
+    <p class="subtitle">Найди слово, которое читается с другим гласным звуком!</p>
+    <div class="question-box">
+      <div class="options-grid" id="g6Options"></div>
+      <div class="feedback-msg" id="g6Msg"></div>
+    </div>
+  </div>
+
+  <!-- ИГРА 7 -->
+  <div class="panel" id="g7">
+    <h2>7️⃣ Собери предложение (+15 ⭐)</h2>
+    <p class="subtitle">Нажимай на слова по порядку, чтобы получилась фраза со стр. 68.</p>
+    <div class="question-box">
+      <div id="g7Ru" style="font-size:1.15rem; font-weight:900;">...</div>
+      <div class="slots-area" id="g7Slots"></div>
+      <div class="slots-area" style="background:#FFF; border-style:solid;" id="g7Pool"></div>
+      <button class="btn-action" onclick="initG7()">🔄 Начать заново</button>
+      <div class="feedback-msg" id="g7Msg"></div>
+    </div>
+  </div>
+
+  <!-- ИГРА 8 -->
+  <div class="panel" id="g8">
+    <h2>8️⃣ Викторина про Пита (+10 ⭐)</h2>
+    <p class="subtitle">Ответь на вопрос по рассказу внизу страницы 68!</p>
+    <div class="question-box">
+      <div id="g8Question" style="font-size:1.2rem; font-weight:900; margin-bottom:12px;">...</div>
+      <div class="options-grid" id="g8Options"></div>
+      <div class="feedback-msg" id="g8Msg"></div>
+    </div>
+  </div>
+
+  <!-- ИГРА 9 -->
+  <div class="panel" id="g9">
+    <h2>9️⃣ Найди пары (+20 ⭐)</h2>
+    <p class="subtitle">Нажми на английское слово, а затем на его перевод.</p>
+    <div class="question-box">
+      <div class="pairs-grid" id="g9Grid"></div>
+      <button class="btn-action btn-blue" style="margin-top:14px;" onclick="initG9()">🔄 Новые пары</button>
+      <div class="feedback-msg" id="g9Msg"></div>
+    </div>
+  </div>
+
+  <!-- ИГРА 10 -->
+  <div class="panel" id="g10">
+    <h2>🔟 Супер-блиц (+15 ⭐)</h2>
+    <p class="subtitle">Быстрые вопросы по всем словам страницы 68!</p>
+    <div class="question-box">
+      <div id="g10Prompt" style="font-size:1.25rem; font-weight:900; margin-bottom:12px;">...</div>
+      <div class="options-grid" id="g10Options"></div>
+      <div class="feedback-msg" id="g10Msg"></div>
+    </div>
+  </div>
+
+  <!-- СЕРТИФИКАТ -->
+  <div class="panel" id="cert">
+    <h2>🏆 Именной сертификат Spotlight 2</h2>
+    <p class="subtitle">Набери нужное количество звёзд, чтобы открыть награду!</p>
+    <div class="cert-controls no-print">
+      <input type="text" id="studentName" placeholder="Имя ученика" oninput="updateCert()">
+      <input type="text" id="studentClass" placeholder="Класс (например, 2А)" oninput="updateCert()">
+      <select id="starGoalSelect" onchange="updateGoal()">
+        <option value="100">Порог: 100 звёзд</option>
+        <option value="200">Порог: 200 звёзд</option>
+        <option value="300" selected>Порог: 300 звёзд</option>
+      </select>
+      <button class="btn-action btn-green" onclick="window.print()">🖨 Печать / PDF</button>
+    </div>
+
+    <div class="lock-overlay" id="lockNotice">
+      <h3>🔒 Сертификат пока закрыт!</h3>
+      <p>У тебя <b id="certCurrentStars">0</b> звёзд из <b id="certNeededStars">300</b>. Сыграй в мини-игры!</p>
+    </div>
+
+    <div class="certificate-frame cert-locked" id="certFrame">
+      <div style="font-size:2.5rem;">🏅🌟🎓</div>
+      <h1 style="color:#D97706; font-size:1.8rem; margin:8px 0;">СЕРТИФИКАТ ЧЕМПИОНА</h1>
+      <p style="font-weight:700;">Награждается</p>
+      <div id="certNameDisplay" style="font-size:1.7rem; font-weight:900; color:#1E40AF; border-bottom:3px solid #F59E0B; display:inline-block; padding:4px 24px; margin:8px 0;">Ученик 2 класса</div>
+      <div id="certClassDisplay" style="font-weight:700; color:#555; margin-bottom:10px;">Ученик(ца) 2 класса</div>
+      <p style="font-size:1rem; line-height:1.5;">за отличное знание правил чтения <b>Spotlight 2 (страница 68)</b>: звуков <b>[juː]</b>, <b>[ʌ]</b>, <b>[iː]</b>, чтение слов и текста про Пита и его щенка!</p>
+      <div style="margin-top:16px; font-weight:900; font-size:1.15rem; color:#B45309;">Заработано звёзд: ⭐ <span id="certStarsFinal">0</span></div>
+      <div id="certDateDisplay" style="margin-top:8px; font-size:0.85rem; color:#666;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WORDS = [
+  { en: "pupil", ru: "ученик", sound: "/juː/", gapWord: "p _ pil", gapAns: "u" },
+  { en: "cute", ru: "милый", sound: "/juː/", gapWord: "c _ te", gapAns: "u" },
+  { en: "computer", ru: "компьютер", sound: "/juː/", gapWord: "comp _ ter", gapAns: "u" },
+  { en: "use", ru: "использовать", sound: "/juː/", gapWord: "_ se", gapAns: "u" },
+  { en: "student", ru: "студент", sound: "/juː/", gapWord: "st _ dent", gapAns: "u" },
+  { en: "music", ru: "музыка", sound: "/juː/", gapWord: "m _ sic", gapAns: "u" },
+  { en: "nut", ru: "орех", sound: "/ʌ/", gapWord: "n _ t", gapAns: "u" },
+  { en: "but", ru: "но", sound: "/ʌ/", gapWord: "b _ t", gapAns: "u" },
+  { en: "drum", ru: "барабан", sound: "/ʌ/", gapWord: "dr _ m", gapAns: "u" },
+  { en: "sun", ru: "солнце", sound: "/ʌ/", gapWord: "s _ n", gapAns: "u" },
+  { en: "fun", ru: "веселье", sound: "/ʌ/", gapWord: "f _ n", gapAns: "u" },
+  { en: "run", ru: "бегать", sound: "/ʌ/", gapWord: "r _ n", gapAns: "u" },
+  { en: "bus", ru: "автобус", sound: "/ʌ/", gapWord: "b _ s", gapAns: "u" },
+  { en: "cup", ru: "чашка", sound: "/ʌ/", gapWord: "c _ p", gapAns: "u" },
+  { en: "jump", ru: "прыгать", sound: "/ʌ/", gapWord: "j _ mp", gapAns: "u" },
+  { en: "puppy", ru: "щенок", sound: "/ʌ/", gapWord: "p _ ppy", gapAns: "u" },
+  { en: "rubber", ru: "ластик", sound: "/ʌ/", gapWord: "r _ bber", gapAns: "u" },
+  { en: "Russia", ru: "Россия", sound: "/ʌ/", gapWord: "R _ ssia", gapAns: "u" },
+  { en: "bee", ru: "пчела", sound: "/iː/", gapWord: "b _ _", gapAns: "ee" },
+  { en: "tree", ru: "дерево", sound: "/iː/", gapWord: "tr _ _", gapAns: "ee" },
+  { en: "feet", ru: "ступни", sound: "/iː/", gapWord: "f _ _ t", gapAns: "ee" },
+  { en: "deep", ru: "глубокий", sound: "/iː/", gapWord: "d _ _ p", gapAns: "ee" },
+  { en: "feel", ru: "чувствовать", sound: "/iː/", gapWord: "f _ _ l", gapAns: "ee" },
+  { en: "sweets", ru: "конфеты", sound: "/iː/", gapWord: "sw _ _ ts", gapAns: "ee" },
+  { en: "green", ru: "зелёный", sound: "/iː/", gapWord: "gr _ _ n", gapAns: "ee" },
+  { en: "queen", ru: "королева", sound: "/iː/", gapWord: "qu _ _ n", gapAns: "ee" },
+  { en: "eat", ru: "есть (кушать)", sound: "/iː/", gapWord: "_ _ t", gapAns: "ea" },
+  { en: "meat", ru: "мясо", sound: "/iː/", gapWord: "m _ _ t", gapAns: "ea" },
+  { en: "team", ru: "команда", sound: "/iː/", gapWord: "t _ _ m", gapAns: "ea" },
+  { en: "read", ru: "читать", sound: "/iː/", gapWord: "r _ _ d", gapAns: "ea" },
+  { en: "jeans", ru: "джинсы", sound: "/iː/", gapWord: "j _ _ ns", gapAns: "ea" },
+  { en: "peas", ru: "горох", sound: "/iː/", gapWord: "p _ _ s", gapAns: "ea" },
+  { en: "please", ru: "пожалуйста", sound: "/iː/", gapWord: "pl _ _ se", gapAns: "ea" }
+];
+
+const SENTENCES = [
+  { en: "I like to play on the computer", ru: "Мне нравится играть на компьютере." },
+  { en: "Run home funny puppy", ru: "Беги домой, забавный щенок." },
+  { en: "My name is Pete", ru: "Меня зовут Пит." },
+  { en: "I have got a dog", ru: "У меня есть собака." },
+  { en: "My dog is funny", ru: "Моя собака забавная." },
+  { en: "He likes bones and sweets", ru: "Он любит косточки и конфеты." }
+];
+
+const STORY_QUIZ = [
+  { q: "Как зовут мальчика из текста на странице 68?", opts: ["Pete (Пит)", "Tom (Том)", "Jack (Джек)", "Ben (Бен)"], ans: "Pete (Пит)" },
+  { q: "Сколько лет мальчику Питу (I am ...)?", opts: ["nine (9)", "seven (7)", "eight (8)", "ten (10)"], ans: "nine (9)" },
+  { q: "Какое домашнее животное есть у Пита?", opts: ["a dog (собака)", "a cat (кошка)", "a frog (лягушка)", "a bee (пчела)"], ans: "a dog (собака)" },
+  { q: "Какая собака у Пита (My dog is ...)?", opts: ["funny (забавная)", "green (зелёная)", "deep (глубокая)", "sad (грустная)"], ans: "funny (забавная)" },
+  { q: "Что любит собака Пита (He likes ...)?", opts: ["bones and sweets (косточки и конфеты)", "peas and meat (горох и мясо)", "nuts and apples (орехи и яблоки)", "milk and fish (молоко и рыбу)"], ans: "bones and sweets (косточки и конфеты)" }
+];
+
+let stars = 0;
+let goalStars = 300;
+let timerOn = false;
+let seconds = 0;
+let timerInterval = null;
+
+let audioCtx = null;
+let musicPlaying = false;
+let musicInterval = null;
+
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
+
+function playTone(freq, duration = 0.2, type = 'sine', vol = 0.12) {
+  try {
+    initAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  } catch(e) {}
+}
+
+function playSuccess() {
+  playTone(523.25, 0.12, 'triangle', 0.15);
+  setTimeout(() => playTone(659.25, 0.12, 'triangle', 0.15), 110);
+  setTimeout(() => playTone(783.99, 0.25, 'triangle', 0.18), 220);
+}
+
+function playError() {
+  playTone(220, 0.25, 'sawtooth', 0.12);
+}
+
+function toggleMusic() {
+  const btn = document.getElementById('btnMusicToggle');
+  if (musicPlaying) {
+    clearInterval(musicInterval);
+    musicPlaying = false;
+    btn.textContent = "🎵 Музыка";
+    btn.classList.remove('active');
+  } else {
+    initAudio();
+    musicPlaying = true;
+    btn.textContent = "🎵 Вкл";
+    btn.classList.add('active');
+    const notes = [523, 659, 784, 659, 587, 698, 880, 698];
+    let idx = 0;
+    musicInterval = setInterval(() => {
+      if (!musicPlaying) return;
+      playTone(notes[idx % notes.length], 0.35, 'sine', 0.05);
+      idx++;
+    }, 450);
+  }
+}
+
+function speak(text) {
+  try {
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.85;
+      window.speechSynthesis.speak(utter);
+    }
+  } catch(e) {}
+}
+
+function readFullStory() {
+  speak("My name is Pete. I am nine. I have got a dog. My dog is funny. He likes bones and sweets.");
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('btnTimerToggle');
+  const disp = document.getElementById('timerDisplay');
+  if (timerOn) {
+    clearInterval(timerInterval);
+    timerOn = false;
+    btn.textContent = "⏱ Таймер";
+    btn.classList.remove('active');
+    disp.textContent = "Выкл";
+  } else {
+    timerOn = true;
+    seconds = 0;
+    btn.textContent = "⏹ Стоп";
+    btn.classList.add('active');
+    updateTimerText();
+    timerInterval = setInterval(() => {
+      seconds++;
+      updateTimerText();
+    }, 1000);
+  }
+}
+
+function updateTimerText() {
+  const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+  const s = String(seconds % 60).padStart(2, '0');
+  document.getElementById('timerDisplay').textContent = `${m}:${s}`;
+}
+
+function addStars(amount) {
+  stars = Math.min(300, stars + amount);
+  document.getElementById('starCount').textContent = stars;
+  playSuccess();
+  updateCert();
+}
+
+function openTab(tabId, btnEl) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btnEl.classList.add('active');
+}
+
+function shuffle(arr) {
+  return [...arr].sort(() => Math.random() - 0.5);
+}
+
+function initCheatSheet() {
+  const juDiv = document.getElementById('chips-ju');
+  const uDiv = document.getElementById('chips-u');
+  const eeDiv = document.getElementById('chips-ee');
+
+  WORDS.forEach(w => {
+    const span = document.createElement('span');
+    span.className = 'word-chip';
+    span.innerHTML = `🔊 <b>${w.en}</b> <small style="color:#666">(${w.ru})</small>`;
+    span.onclick = () => speak(w.en);
+    if (w.sound === '/juː/') juDiv.appendChild(span);
+    else if (w.sound === '/ʌ/') uDiv.appendChild(span);
+    else eeDiv.appendChild(span);
+  });
+}
+
+let g1Current = null;
+function initG1() {
+  g1Current = WORDS[Math.floor(Math.random() * WORDS.length)];
+  document.getElementById('g1Word').textContent = g1Current.en;
+  document.getElementById('g1Msg').textContent = "";
+  document.querySelectorAll('#g1 .opt-btn').forEach(b => b.className = 'opt-btn');
+}
+function checkG1(ans, btn) {
+  if (ans === g1Current.sound) {
+    btn.classList.add('correct');
+    document.getElementById('g1Msg').innerHTML = `✅ Верно! <b>${g1Current.en}</b> (${g1Current.ru}) — звук ${g1Current.sound}! +10 ⭐`;
+    addStars(10);
+    setTimeout(initG1, 1300);
+  } else {
+    btn.classList.add('wrong');
+    playError();
+    document.getElementById('g1Msg').textContent = "❌ Попробуй другой звук!";
+  }
+}
+
+let g2Current = null;
+function initG2() {
+  const pool = shuffle(WORDS).slice(0, 4);
+  g2Current = pool[0];
+  const optsDiv = document.getElementById('g2Options');
+  optsDiv.innerHTML = "";
+  document.getElementById('g2Msg').textContent = "";
+  shuffle(pool).forEach(w => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = w.en;
+    b.onclick = () => {
+      if (w.en === g2Current.en) {
+        b.classList.add('correct');
+        document.getElementById('g2Msg').innerHTML = `✅ Отлично! Это <b>${w.en}</b> (${w.ru})! +10 ⭐`;
+        addStars(10);
+        setTimeout(initG2, 1300);
+      } else {
+        b.classList.add('wrong');
+        playError();
+        document.getElementById('g2Msg').textContent = "❌ Послушай ещё раз!";
+      }
+    };
+    optsDiv.appendChild(b);
+  });
+}
+
+let g3Current = null;
+function initG3() {
+  const pool = shuffle(WORDS).slice(0, 4);
+  g3Current = pool[0];
+  document.getElementById('g3Word').textContent = g3Current.en;
+  document.getElementById('g3Msg').textContent = "";
+  const optsDiv = document.getElementById('g3Options');
+  optsDiv.innerHTML = "";
+  shuffle(pool).forEach(w => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = w.ru;
+    b.onclick = () => {
+      if (w.en === g3Current.en) {
+        b.classList.add('correct');
+        document.getElementById('g3Msg').innerHTML = `✅ Правильно! +10 ⭐`;
+        addStars(10);
+        setTimeout(initG3, 1200);
+      } else {
+        b.classList.add('wrong');
+        playError();
+        document.getElementById('g3Msg').textContent = "❌ Ошибка, попробуй снова!";
+      }
+    };
+    optsDiv.appendChild(b);
+  });
+}
+
+let g4Current = null;
+function initG4() {
+  g4Current = WORDS[Math.floor(Math.random() * WORDS.length)];
+  document.getElementById('g4Hint').textContent = `Перевод: ${g4Current.ru}`;
+  document.getElementById('g4Masked').textContent = g4Current.gapWord;
+  document.getElementById('g4Msg').textContent = "";
+  document.querySelectorAll('#g4 .opt-btn').forEach(b => b.className = 'opt-btn');
+}
+function checkG4(ans, btn) {
+  if (ans === g4Current.gapAns) {
+    btn.classList.add('correct');
+    document.getElementById('g4Masked').textContent = g4Current.en;
+    speak(g4Current.en);
+    document.getElementById('g4Msg').innerHTML = `✅ Верно! Слово: <b>${g4Current.en}</b>! +10 ⭐`;
+    addStars(10);
+    setTimeout(initG4, 1300);
+  } else {
+    btn.classList.add('wrong');
+    playError();
+    document.getElementById('g4Msg').textContent = "❌ Неверная буква!";
+  }
+}
+
+let g5Current = null;
+let g5Built = "";
+function initG5() {
+  if (!g5Current || g5Built === g5Current.en) {
+    g5Current = WORDS[Math.floor(Math.random() * WORDS.length)];
+  }
+  g5Built = "";
+  document.getElementById('g5Ru').textContent = `Собери слово: «${g5Current.ru}»`;
+  document.getElementById('g5Msg').textContent = "";
+  const slots = document.getElementById('g5AnswerSlots');
+  const pool = document.getElementById('g5LetterPool');
+  slots.innerHTML = "";
+  pool.innerHTML = "";
+
+  const letters = shuffle(g5Current.en.split(''));
+  letters.forEach(ch => {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.textContent = ch;
+    tile.onclick = () => {
+      tile.classList.add('used');
+      g5Built += ch;
+      const ansTile = document.createElement('div');
+      ansTile.className = 'tile';
+      ansTile.style.background = '#A5F3FC';
+      ansTile.textContent = ch;
+      slots.appendChild(ansTile);
+
+      if (g5Built.length === g5Current.en.length) {
+        if (g5Built === g5Current.en) {
+          speak(g5Current.en);
+          document.getElementById('g5Msg').innerHTML = `✅ Супер! <b>${g5Current.en}</b> собрано верно! +15 ⭐`;
+          addStars(15);
+          g5Current = null;
+          setTimeout(initG5, 1400);
+        } else {
+          playError();
+          document.getElementById('g5Msg').textContent = "❌ Неверный порядок. Нажми «Сбросить слово»!";
+        }
+      }
+    };
+    pool.appendChild(tile);
+  });
+}
+
+function initG6() {
+  const sounds = ['/juː/', '/ʌ/', '/iː/'];
+  const mainSound = sounds[Math.floor(Math.random() * sounds.length)];
+  const oddSound = sounds.filter(s => s !== mainSound)[Math.floor(Math.random() * 2)];
+
+  const three = shuffle(WORDS.filter(w => w.sound === mainSound)).slice(0, 3);
+  const one = shuffle(WORDS.filter(w => w.sound === oddSound))[0];
+  const all = shuffle([...three, one]);
+
+  const div = document.getElementById('g6Options');
+  div.innerHTML = "";
+  document.getElementById('g6Msg').textContent = "";
+
+  all.forEach(w => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.innerHTML = `🔊 ${w.en}`;
+    b.onclick = () => {
+      speak(w.en);
+      if (w.en === one.en) {
+        b.classList.add('correct');
+        document.getElementById('g6Msg').innerHTML = `✅ Точно! <b>${w.en}</b> (${w.sound}), а остальные ${mainSound}! +10 ⭐`;
+        addStars(10);
+        setTimeout(initG6, 1500);
+      } else {
+        b.classList.add('wrong');
+        playError();
+        document.getElementById('g6Msg').textContent = `❌ Это слово со звуком ${mainSound}, ищи другое!`;
+      }
+    };
+    div.appendChild(b);
+  });
+}
+
+let g7Current = null;
+let g7Built = [];
+function initG7() {
+  if (!g7Current || g7Built.join(' ') === g7Current.en) {
+    g7Current = SENTENCES[Math.floor(Math.random() * SENTENCES.length)];
+  }
+  g7Built = [];
+  document.getElementById('g7Ru').textContent = `Перевод: «${g7Current.ru}»`;
+  document.getElementById('g7Msg').textContent = "";
+  const slots = document.getElementById('g7Slots');
+  const pool = document.getElementById('g7Pool');
+  slots.innerHTML = "";
+  pool.innerHTML = "";
+
+  const parts = g7Current.en.split(' ');
+  shuffle(parts).forEach(word => {
+    const tile = document.createElement('div');
+    tile.className = 'tile';
+    tile.textContent = word;
+    tile.onclick = () => {
+      tile.classList.add('used');
+      g7Built.push(word);
+      const ansTile = document.createElement('div');
+      ansTile.className = 'tile';
+      ansTile.style.background = '#BBF7D0';
+      ansTile.textContent = word;
+      slots.appendChild(ansTile);
+
+      if (g7Built.length === parts.length) {
+        if (g7Built.join(' ') === g7Current.en) {
+          speak(g7Current.en);
+          document.getElementById('g7Msg').innerHTML = `✅ Браво! Фраза собрана верно! +15 ⭐`;
+          addStars(15);
+          g7Current = null;
+          setTimeout(initG7, 1500);
+        } else {
+          playError();
+          document.getElementById('g7Msg').textContent = "❌ Слова не по порядку. Попробуй заново!";
+        }
+      }
+    };
+    pool.appendChild(tile);
+  });
+}
+
+let g8Index = 0;
+function initG8() {
+  const item = STORY_QUIZ[g8Index % STORY_QUIZ.length];
+  document.getElementById('g8Question').textContent = item.q;
+  document.getElementById('g8Msg').textContent = "";
+  const div = document.getElementById('g8Options');
+  div.innerHTML = "";
+  shuffle(item.opts).forEach(opt => {
+    const b = document.createElement('button');
+    b.className = 'opt-btn';
+    b.textContent = opt;
+    b.onclick = () => {
+      if (opt === item.ans) {
+        b.classList.add('correct');
+        document.getElementById('g8Msg').innerHTML = "✅ Верно! Отличное знание текста! +10 ⭐";
+        addStars(10);
+        g8Index++;
+        setTimeout(initG8, 1300);
+      } else {
+        b.classList.add('wrong');
+        playError();
+        document.getElementById('g8Msg').textContent = "❌ Загляни в шпаргалку и попробуй ещё раз!";
+      }
+    };
+    div.appendChild(b);
+  });
+}
+
+let selectedCard = null;
+let matchedCount = 0;
+function initG9() {
+  selectedCard = null;
+  matchedCount = 0;
+  document.getElementById('g9Msg').textContent = "";
+  const chosen = shuffle(WORDS).slice(0, 5);
+  let cards = [];
+  chosen.forEach((w, idx) => {
+    cards.push({ id: idx, text: w.en, type: 'en' });
+    cards.push({ id: idx, text: w.ru, type: 'ru' });
+  });
+  cards = shuffle(cards);
+
+  const grid = document.getElementById('g9Grid');
+  grid.innerHTML = "";
+  cards.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'pair-card';
+    div.textContent = c.text;
+    div.onclick = () => {
+      if (c.type === 'en') speak(c.text);
+      if (!selectedCard) {
+        selectedCard = { el: div, data: c };
+        div.classList.add('selected');
+      } else {
+        if (selectedCard.el === div) return;
+        if (selectedCard.data.id === c.id && selectedCard.data.type !== c.type) {
+          selectedCard.el.classList.remove('selected');
+          selectedCard.el.classList.add('matched');
+          div.classList.add('matched');
+          selectedCard = null;
+          matchedCount++;
+          playTone(600, 0.15);
+          if (matchedCount === 5) {
+            document.getElementById('g9Msg').innerHTML = "✅ Все 5 пар найдены! +20 ⭐";
+            addStars(20);
+            setTimeout(initG9, 1500);
+          }
+        } else {
+          playError();
+          selectedCard.el.classList.remove('selected');
+          selectedCard = null;
+        }
+      }
+    };
+    grid.appendChild(div);
+  });
+}
+
+function initG10() {
+  const w = WORDS[Math.floor(Math.random() * WORDS.length)];
+  const mode = Math.random() > 0.5 ? 'toRu' : 'toSound';
+  const promptEl = document.getElementById('g10Prompt');
+  const optsDiv = document.getElementById('g10Options');
+  optsDiv.innerHTML = "";
+  document.getElementById('g10Msg').textContent = "";
+
+  if (mode === 'toRu') {
+    promptEl.innerHTML = `Как переводится слово <span style="color:#E11D48">${w.en}</span>?`;
+    const distractors = shuffle(WORDS.filter(x => x.en !== w.en)).slice(0, 3);
+    shuffle([w, ...distractors]).forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = opt.ru;
+      b.onclick = () => {
+        if (opt.en === w.en) {
+          b.classList.add('correct');
+          document.getElementById('g10Msg').innerHTML = "✅ Верно! +15 ⭐";
+          addStars(15);
+          setTimeout(initG10, 1100);
+        } else {
+          b.classList.add('wrong');
+          playError();
+        }
+      };
+      optsDiv.appendChild(b);
+    });
+  } else {
+    promptEl.innerHTML = `Какой звук в слове <span style="color:#2563EB">${w.en}</span> (${w.ru})?`;
+    ['/juː/', '/ʌ/', '/iː/'].forEach(snd => {
+      const b = document.createElement('button');
+      b.className = 'opt-btn';
+      b.textContent = snd;
+      b.onclick = () => {
+        if (snd === w.sound) {
+          b.classList.add('correct');
+          document.getElementById('g10Msg').innerHTML = "✅ В яблочко! +15 ⭐";
+          addStars(15);
+          setTimeout(initG10, 1100);
+        } else {
+          b.classList.add('wrong');
+          playError();
+        }
+      };
+      optsDiv.appendChild(b);
+    });
+  }
+}
+
+function updateGoal() {
+  goalStars = parseInt(document.getElementById('starGoalSelect').value, 10);
+  document.getElementById('targetStarsDisplay').textContent = goalStars;
+  updateCert();
+}
+
+function updateCert() {
+  const name = document.getElementById('studentName').value.trim() || "Ученик 2 класса";
+  const cls = document.getElementById('studentClass').value.trim() || "2 класс";
+  document.getElementById('certNameDisplay').textContent = name;
+  document.getElementById('certClassDisplay').textContent = `Ученик(ца): ${cls}`;
+  document.getElementById('certStarsFinal').textContent = stars;
+  document.getElementById('certCurrentStars').textContent = stars;
+  document.getElementById('certNeededStars').textContent = goalStars;
+
+  const now = new Date();
+  document.getElementById('certDateDisplay').textContent = `Дата выдачи: ${now.toLocaleDateString('ru-RU')}`;
+
+  const frame = document.getElementById('certFrame');
+  const lock = document.getElementById('lockNotice');
+  if (stars >= goalStars) {
+    frame.classList.remove('cert-locked');
+    lock.style.display = 'none';
+  } else {
+    frame.classList.add('cert-locked');
+    lock.style.display = 'block';
+  }
+}
+
+window.onload = () => {
+  initCheatSheet();
+  initG1();
+  initG2();
+  initG3();
+  initG4();
+  initG5();
+  initG6();
+  initG7();
+  initG8();
+  initG9();
+  initG10();
+  updateCert();
+};
+</script>
+</body>
+</html>
